@@ -3,93 +3,270 @@
 <head>
     <meta charset="UTF-8">
     <title>Website Portofolio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #ffffff;
+            color: #333;
+        }
+
+        /* ================= GLOBAL ================= */
+        section {
+            padding: 40px 60px;
+            background: white;
+        }
+
+        h1, h2 {
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4338ca;
+        }
+
+        /* ================= HEADER (BUKAN SECTION) ================= */
+        header {
+            background: linear-gradient(90deg, #4f46e5, #6366f1);
+            height: 72px;                 /* tinggi standar */
+            display: flex;
+            align-items: center;          /* vertikal center */
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 40px;              /* hanya kiri-kanan */
+
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            color: #fde68a;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: flex-end;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-menu a:hover {
+            text-decoration: underline;
+        }
+
+        /* ================= HERO ================= */
+        .hero {
+            display: grid;
+            grid-template-columns: 60% 40%;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero img {
+            max-width: 100%;
+            border-radius: 12px;
+        }
+
+        /* ================= BIODATA ================= */
+        #section3 {
+            text-align: center;
+        }
+
+        .biodata-grid {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .biodata-box {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* ================= PORTOFOLIO ================= */
+        .portfolio-grid {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .portfolio-card {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+        }
+
+        .portfolio-card img {
+            width: 200px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 1024px) {
+            section {
+                padding: 30px 40px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                height: auto;
+                padding: 10px 0;
+            }
+
+            .header-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .nav-menu {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .biodata-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 20px;
+            }
+
+            h1 { font-size: 24px; }
+            h2 { font-size: 20px; }
+
+            .logo { font-size: 18px; }
+            .nav-menu a { font-size: 14px; }
+
+            .biodata-grid {
+                grid-template-columns: 1fr;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<!-- ================= SECTION 1 : MENU ================= -->
-<table width="100%" border="1" cellpadding="10" id="section1">
-    <tr>
-        <td align="center"><b>Header</b></td>
-        <td align="center"><b>Biodata</b></td>
-        <td align="center"><b>Portofolio</b></td>
-    </tr>
-</table>
+<!-- ================= HEADER ================= -->
+<header>
+    <div class="header-container">
+        <div class="logo">Farhah<span>Portfolio</span></div>
+        <nav class="nav-menu">
+            <a href="#section2">Header</a>
+            <a href="#section3">Biodata</a>
+            <a href="#section4">Portofolio</a>
+        </nav>
+    </div>
+</header>
 
-<br>
-
-<!-- ================= SECTION 2 : JUDUL & GAMBAR ================= -->
-<table width="100%" border="1" cellpadding="20" id="section2">
-    <tr>
-        <!-- Judul di kiri -->
-        <td width="60%">
+<!-- ================= HERO ================= -->
+<section id="section2">
+    <div class="hero">
+        <div>
             <h1>Halo, selamat datang di website saya!</h1>
-            <p>
-                Ini adalah contoh header dengan dua kolom. Kolom kiri berisi text dan kolom kanan berisi gambar. 
-            </p>
+            <p>Website portofolio menggunakan HTML, CSS Grid, dan responsive design.</p>
             <button>Pelajari Lebih Lanjut</button>
-        </td>
+        </div>
+        <div style="text-align:center;">
+            <img src="https://dummyimage.com/300x180" alt="Foto Profil">
+        </div>
+    </div>
+</section>
 
-        <!-- Gambar di kanan -->
-        <td width="40%" align="center">
-            <img src="https://dummyimage.com/200x120" alt="Foto Profil">
-        </td>
-    </tr>
-</table>
+<!-- ================= BIODATA ================= -->
+<section id="section3">
+    <h2>About Me</h2>
+    <p>A brief introduction about myself.</p>
 
-<br>
+    <div class="biodata-grid">
+        <div class="biodata-box"><b>Nama</b><br>Farhah Mutiara</div>
+        <div class="biodata-box"><b>NIM</b><br>235150</div>
+        <div class="biodata-box"><b>Prodi</b><br>Teknologi Informasi</div>
+        <div class="biodata-box"><b>Universitas</b><br>Universitas Brawijaya</div>
+        <div class="biodata-box"><b>Email</b><br>farhah@email.com</div>
+        <div class="biodata-box"><b>Domisili</b><br>Malang</div>
+    </div>
+</section>
 
-<!-- ================= SECTION 3 : BIODATA (6 BOX) ================= -->
-<table width="100%" border="1" cellpadding="15" id="section3">
-    <tr>
-        <td colspan="3" align="center">
-            <h2>About Me</h2>
-            <p>A brief introduction about myself.</p>
-        </td>
-    </tr>
-    <tr>
-        <td align="center"><b>Nama</b><br>Farhah Mutiara</td>
-        <td align="center"><b>NIM</b><br>235150</td>
-        <td align="center"><b>Prodi</b><br>Teknologi Informasi</td>
-    </tr>
-    <tr>
-        <td align="center"><b>Universitas</b><br>Universitas Brawijaya</td>
-        <td align="center"><b>Email</b><br>farhah@email.com</td>
-        <td align="center"><b>Domisili</b><br>Malang</td>
-    </tr>
-</table>
+<!-- ================= PORTOFOLIO ================= -->
+<section id="section4">
+    <h2 style="text-align:center;">Portofolio</h2>
 
-<br>
-
-<!-- ================= SECTION 4 : PORTOFOLIO ================= -->
-<table width="100%" border="1" cellpadding="15" id="section4">
-    <tr>
-        <td colspan="2" align="center"><h2>Portofolio</h2></td>
-    </tr>
-    <tr>
-        <td align="center" valign="top">
-            <img src="https://dummyimage.com/200x120" alt="Foto RecOil">
-            <h3><b>RecOil</b></h3>
+    <div class="portfolio-grid">
+        <div class="portfolio-card">
+            <img src="https://dummyimage.com/200x120" alt="RecOil">
+            <h3>RecOil</h3>
             <p>Aplikasi pengelolaan minyak jelantah berbasis mobile</p>
-        </td>
-        <td align="center" valign="top">
-            <img src="https://dummyimage.com/200x120" alt="Foto Rek a Route">
-            <h3><b>Rek a Route</b></h3>
+        </div>
+        <div class="portfolio-card">
+            <img src="https://dummyimage.com/200x120" alt="Rek a Route">
+            <h3>Rek a Route</h3>
             <p>Desain UI/UX transportasi umum Kota Malang</p>
-        </td>
-    </tr>
-    <tr>
-        <td align="center" valign="top">
-            <img src="https://dummyimage.com/200x120" alt="Foto Sistem Perpustakaan">
-            <h3><b>Sistem Perpustakaan</b></h3>
+        </div>
+        <div class="portfolio-card">
+            <img src="https://dummyimage.com/200x120" alt="Sistem Perpustakaan">
+            <h3>Sistem Perpustakaan</h3>
             <p>Aplikasi desktop Java dengan GUI</p>
-        </td>
-        <td align="center" valign="top">
-            <img src="https://dummyimage.com/200x120" alt="Foto Daur">
-            <h3><b>Daur</b></h3>
+        </div>
+        <div class="portfolio-card">
+            <img src="https://dummyimage.com/200x120" alt="Daur">
+            <h3>Daur</h3>
             <p>Aplikasi Daur Ulang</p>
-        </td>
-    </tr>
-</table>
+        </div>
+    </div>
+</section>
 
 </body>
 </html>
